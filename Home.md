@@ -25,17 +25,35 @@ If your working `main` branch is safe to be deleted, at main branch,
 git fetch upstream && git reset --hard upstream/main
 ```
 
+Alternatively you can merge `upstream` to `main` (it's typical way), but `main` would be more clumsy.
+
 ## Push (creating PR)
 
-Creates a rebase commit to `upstream/main`:
+Creates a rebased and preferably squashed commit to `upstream/main`.
+Suppose that the code, based on which you want to create a PR, is on `main` branch
+
+First you create rebased commit to `upstream/main`
+(where `for-rebase` can be any branch name):
 
 ```
+git checkout main
+git co -b for-rebase
 git rebase upstream/main
 git commit -m "..."
+```
+
+Then  you create squashed commit
+(where `issue-11` can be any branch name, but note that its name is shown in the PR):
+
+```
+git checkout upstream/main
+git checkout -b issue-11
+git merge --squashed for-rebase
+git c -m"<commit message shown in commit and PR in original repo>"
 git push
 ```
 
-Then create a PR on this repo's webpage.
+Then create a PR based on the `issue-11` on this repo's webpage.
 
 
 
