@@ -29,6 +29,9 @@ Alternatively you can merge `upstream` to `main` (it's typical way), but `main` 
 
 ## Push (creating PR)
 
+**This is a method to create the commit you want without manual operations (in rebase).
+If you do not mind manual operations there is more simple method.**
+
 Creates a rebased and preferably squashed commit to `upstream/main`.
 Suppose that the code, based on which you want to create a PR, is on `main` branch
 
